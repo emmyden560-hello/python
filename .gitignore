@@ -1,0 +1,4 @@
+backend/.env
+envm2
+frontend/package-lock.json
+frontend/node_modules
