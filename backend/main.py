@@ -1,8 +1,9 @@
-from fastapi import FastAPI, HTTPException, Query 
-from fastapi.middleware.cors import CORSMiddleware 
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
 from typing import Optional, Dict
-import requests 
+import requests
 from config import get_api_key, get_base_url
+import uvicorn
 
 app = FastAPI(title="Weather API")
 
@@ -29,7 +30,8 @@ def fetch(city: str, units: str = "metric") -> Dict:
         response.raise_for_status()
         return response.json()
     except requests.exceptions.RequestException as e:
-        raise HTTPException(status_code=502, detail=f"Error fetching weather data{str(e)}")
+        raise HTTPException(
+            status_code=502, detail=f"Error fetching weather data: {str(e)}")
 
 
 @app.get("/")
@@ -43,5 +45,7 @@ def getweather(
     units: Optional[str] = Query("metric", description="Units: metric")
 ) -> Dict:
     if not city:
-        raise HTTPException(status_code=400, detail="City parameter is required")
+        raise HTTPException(
+            status_code=400, detail="City parameter is required")
     return fetch(city, units)
+

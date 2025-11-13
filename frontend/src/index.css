@@ -68,4 +68,7 @@ button:focus-visible {
 } */
 
 
-@import "tailwind";
+/* @import 'tailwind/dist/tailwind.js'; */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
